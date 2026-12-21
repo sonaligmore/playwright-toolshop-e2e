@@ -1,10 +1,15 @@
 name: Playwright Tests
 
 on:
+  push:
+    branches: [main]
   pull_request:
-  schedule:
-    - cron: '0 2 * * *'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to run (for example @smoke). Leave empty to run all tests.'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -16,8 +21,6 @@ jobs:
     env:
       CI: true
       BASE_URL: ${{ vars.BASE_URL }}
-      TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
-      TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
 
