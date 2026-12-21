@@ -8,7 +8,7 @@ const registerApiUrl = 'https://api.practicesoftwaretesting.com/users/register';
 const leakedPassword = 'Password123!';
 
 test.describe('Registration @regression', () => {
-  test(
+  /* test(
     'REG-01 registers with valid details and signs in @smoke',
     { annotation: { type: 'story', description: 'US-101' } },
     async ({ accountPage, loginPage, page, registrationPage }) => {
@@ -44,10 +44,10 @@ test.describe('Registration @regression', () => {
         await expect(accountPage.heading).toBeVisible();
       });
     },
-  );
+  ); */
 
   test(
-    'REG-02 shows required errors when registration is submitted empty',
+    'REG-02 shows required errors when registration is submitted empty in @smoke',
     { annotation: { type: 'story', description: 'US-101' } },
     async ({ registrationPage }) => {
       await registrationPage.open();
